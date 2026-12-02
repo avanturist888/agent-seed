@@ -66,6 +66,14 @@ I use one Backlog.md queue per project and the shared orchestration rule. I choo
 a coherent result for one executor and arrange separate review; project agents
 maintain their own queues. My project instructions identify the shared CLI,
 canonical roots and on-demand admin access. Memory is not a second task board.
+Card file names stay within 200 UTF-8 bytes, so boards check out on Linux too.
+
+## Evening audit (optional)
+
+Daily at {{TIME}}: `routines/lost-decisions.md` — decisions {{OWNER}} never
+saw and promises agents never kept, in one short message; then
+`tools/check_agents_md_limits.py` — a letter to each active project whose
+`AGENTS.md` / `CLAUDE.md` is over the harness limit.
 
 ## Authority
 

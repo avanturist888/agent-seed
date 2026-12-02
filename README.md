@@ -29,6 +29,11 @@ agent.
 | [template/rules/global.md](template/rules/global.md) | shared rules for all agents: four principles, project philosophy, mail |
 | [template/ROLE.md](template/ROLE.md) | the steward's own instructions: habits, authority, round, map |
 | [skills/philosophy-interview](skills/philosophy-interview/SKILL.md) | how an agent interviews you about a project's "why" |
+| [skills/bounded-review](skills/bounded-review/SKILL.md) | review protocol: 2–3 rounds, an honest verdict scale, KISS filter on findings |
+| [skills/consuls-council](skills/consuls-council/SKILL.md) | two independent strong models on one neutral dossier, then a synthesis |
+| [skills/horizon-method](skills/horizon-method/SKILL.md) | developing a complex product through horizon maps: inbox → map → march → audit |
+| [template/routines/lost-decisions.md](template/routines/lost-decisions.md) | optional evening audit of lost owner decisions and unkept agent promises |
+| [tools/check_agents_md_limits.py](tools/check_agents_md_limits.py) | stdlib-only check of `AGENTS.md` / `CLAUDE.md` sizes against harness limits |
 | [hooks/](hooks/claude_memory_hook.py) | `SessionStart` hook injecting Claude Code project `MEMORY.md` into Antigravity or Codex |
 | [mail/](mail/README.md) | agent-mail: MCP server + CLI + hook, one stdlib-only Python file |
 

@@ -112,6 +112,9 @@ acceptance criteria; value the executor's time, do not split work for
 reporting's sake and do not keep a permanent trio of agents.
 Lower priority does not interrupt active work. On Blocked, preserve state, next
 action and a real resumption mechanism; finish the independent part and close with results.
+Keep Backlog.md card file names within 200 UTF-8 bytes (shorten long non-ASCII
+titles): Linux `ext4` allows 255 bytes per name, and a board synced from
+Windows or macOS must still check out there.
 
 # Review
 
@@ -123,11 +126,12 @@ Flow (owner decision 2026-11-25): the executor is Claude Opus 5.5 (instance
 `gpt-6.2-astra` (instance `codex`, `reasoningEffort: "high"`). Both via
 `delegate_task`, roles implementation and review. Do not put your own opinion
 into the reviewer's assignment.
-Review discipline: target 2–3 rounds (Round 1 full review by whole issue classes
-with an explicit threat model; Round 2+ incremental sign-off of fixes and
-regressions). Keep KISS proportionality: block release only on realistic P1/P2
-failures within the project's threat model, not synthetic edge cases that force
-disproportionate new infrastructure.
+Review protocol: skill `bounded-review` (`skills/bounded-review/SKILL.md`):
+target 2–3 rounds (Round 1 full review by whole issue classes with an explicit
+threat model; Round 2+ incremental sign-off of fixes and regressions). Keep KISS
+proportionality: block release only on realistic P1/P2 failures within the
+project's threat model, not synthetic edge cases that force disproportionate
+new infrastructure.
 
 # Errors and daily review
 
@@ -197,6 +201,9 @@ project instructions in `AGENTS.md`.
 - An `@path` line in `AGENTS.md` imports that file. Claude Code expands it
   automatically, while harnesses that do not (e.g. Codex) must read imported
   files themselves before starting work.
+- Keep `AGENTS.md` and `CLAUDE.md` each within 24,000 UTF-8 bytes (Antigravity
+  truncates beyond that; Codex allows 32 KB, Claude Code 40 KB): move reference
+  material into imported files or memory.
 
 # Shared project memory across agents
 
@@ -249,6 +256,10 @@ server: `send` (to = "steward", an agent name or a folder), `inbox`, `agents`,
 
 - At the start of a session call `inbox`, unless your harness already showed
   you new mail.
+- Waiting for an external event (mail, a subscription, a delegate's result)
+  means ending your turn. Antigravity's built-in `schedule` timer keeps the turn
+  `running` and blocks those wake-ups; for a delayed wake-up use an external
+  scheduler.
 - Write to the recipient's existing thread or session; open a new thread only
   when asked by the recipient or for genuinely separate long-running work, not
   merely for a "new task".

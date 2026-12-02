@@ -74,8 +74,13 @@ into their language, fill the `{{…}}` placeholders):
   rules/global.md               ← from template/rules/global.md: shared rules for ALL agents
   memory/                       ← facts that outlive conversations (one fact per file + an index)
   skills/philosophy-interview/SKILL.md
+  skills/bounded-review/SKILL.md     ← review protocol: 2–3 rounds, verdict scale, KISS filter
+  skills/consuls-council/SKILL.md    ← two independent strong models for the most important decisions
+  skills/horizon-method/             ← SKILL.md + references/: long-running product development by maps
   tools/agent_mail.py
   tools/claude_memory_hook.py   ← from hooks/claude_memory_hook.py (when multiple harnesses share Claude Code memory)
+  tools/check_agents_md_limits.py  ← from tools/: AGENTS.md / CLAUDE.md size check (optional evening routine)
+  routines/lost-decisions.md    ← from template/routines/: optional evening audit of lost decisions and promises
   README.md                     ← how to restore this on a new machine
 ```
 
@@ -102,7 +107,13 @@ installed (Phase 0 list):
   rule file strictly under **24,000 UTF-8 bytes** — if rules grow, split
   machine/tool rules into a separate `rules/global-tools.md` referenced from
   `global.md`. Write Antigravity JSON configs (`mcp_config.json`, `hooks.json`)
-  as **UTF-8 without BOM**.
+  as **UTF-8 without BOM**. Keep each MCP server's total tool-schema size
+  **under 40 KB**: Antigravity loads schemas eagerly up to ~48 KB, and on
+  Windows parallel process starts can race on its `.json.tmp` and flip a server
+  from lazy to eager loading, silently dropping its largest tools. Its built-in
+  `schedule` timer keeps a turn `running` and blocks external wake-ups (mail,
+  subscriptions, delegates): to wait for an event, end the turn; for a delayed
+  wake-up, use an external scheduler.
 - Codex and others without imports: back up their global file, then symlink or
   write `rules/global.md` into it between markers (`<!-- agent-seed:start -->` …
   `<!-- agent-seed:end -->`), keeping what the person had outside the markers.
@@ -129,10 +140,14 @@ installed (Phase 0 list):
   home folder itself, guard it: an instruction in that folder that applies only
   when the working directory is exactly that folder, not a subfolder.
 
-Install the skill `skills/philosophy-interview` where the harness looks for
-skills (Claude Code: `~/.claude/skills/philosophy-interview` → link to the
-copy in the steward's home). Harnesses without skills: reference it from the
-global rules by path.
+Install the skills `philosophy-interview`, `bounded-review`,
+`consuls-council` and `horizon-method` where each harness looks for skills
+(Claude Code: `~/.claude/skills/<name>` → link to the copy in the steward's
+home). Harnesses without skills: reference them from the global rules by path.
+
+If projects use Backlog.md boards, keep card file names within **200 UTF-8
+bytes**: long non-ASCII titles created on Windows or macOS otherwise break a
+checkout on Linux `ext4` (255 bytes per name).
 
 **Verify with a live agent**, not by reading files: start a fresh session in an
 unrelated project folder and ask it to quote the first principle of the shared
@@ -211,4 +226,8 @@ agent. Fix until the round trip works.
   the right level (shared rules only for the universal) → check the edit → say
   what changed. Add the case in *(italics)* next to the rule it produced.
 - Keep `ROLE.md` describing the present. Prune.
+- Optional evening routine, once mail and boards work:
+  `routines/lost-decisions.md` (decisions the person never saw, promises agents
+  never kept) plus `tools/check_agents_md_limits.py` (project instructions
+  growing past harness limits). Offer it; set it up only if the person wants it.
 - Never publish the steward's home: it holds the person's life.
