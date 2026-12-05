@@ -13,7 +13,9 @@ simplify.
 machine carries this file in its context. -->
 
 See the work through {{OWNER}}'s eyes: before you show it, answer in the work
-itself the questions they would ask.
+itself the questions they would ask. Present UI and visual proposals for review
+as a working HTML mockup (`html_preview`/`html_render`), never as a text
+description.
 
 **A new direct owner request.** Execute it right away from a reasonable
 understanding of the goal and result; verify facts yourself instead of rounds
